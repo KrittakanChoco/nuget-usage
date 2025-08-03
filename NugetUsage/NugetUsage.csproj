@@ -7,7 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Krittakan.NugetPublic" Version="1.0.0" />
+    <PackageReference Include="Krittakan.NugetPrivate" Version="1.0.0" />
+    <PackageReference Include="Krittakan.NugetPublic" Version="1.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 

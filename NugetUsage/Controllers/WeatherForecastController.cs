@@ -1,3 +1,4 @@
+using Krittakan.NugetPublic;
 using Microsoft.AspNetCore.Mvc;
 
 namespace NugetUsage.Controllers
@@ -6,10 +7,12 @@ namespace NugetUsage.Controllers
     [Route("[controller]")]
     public class WeatherForecastController : ControllerBase
     {
-        private static readonly string[] Summaries = new[]
+        public class Product
         {
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        };
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public decimal Price { get; set; }
+        }
 
         private readonly ILogger<WeatherForecastController> _logger;
 
@@ -18,16 +21,17 @@ namespace NugetUsage.Controllers
             _logger = logger;
         }
 
-        [HttpGet(Name = "GetWeatherForecast")]
-        public IEnumerable<WeatherForecast> Get()
+        [HttpGet(Name = "Get")]
+        public string Get()
         {
-            return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+            Product product = new Product
             {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
+                Id = 101,
+                Name = "Laptop",
+                Price = 1200.50m
+            };
+
+            return JsonHelper.ToJson(product);
         }
     }
 }
